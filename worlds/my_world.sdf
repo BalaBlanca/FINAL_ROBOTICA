@@ -17,7 +17,7 @@
         
         <model name="ground_plane">
             <static>true</static>
-           <link name="link">
+            <link name="link">
                 <collision name="collision">
                     <geometry>
                         <plane>
@@ -40,5 +40,83 @@
                 </visual>
             </link>
         </model>
+
+        <model name="room_walls">
+            <static>true</static>
+            <link name="wall_north">
+                <pose>0 5 1 0 0 0</pose>
+                <collision name="collision_north">
+                    <geometry><box><size>10.2 0.2 2</size></box></geometry>
+                </collision>
+                <visual name="visual_north">
+                    <geometry><box><size>10.2 0.2 2</size></box></geometry>
+                    <material><ambient>0.7 0.7 0.7 1</ambient></material>
+                </visual>
+            </link>
+            <link name="wall_south">
+                <pose>0 -5 1 0 0 0</pose>
+                <collision name="collision_south">
+                    <geometry><box><size>10.2 0.2 2</size></box></geometry>
+                </collision>
+                <visual name="visual_south">
+                    <geometry><box><size>10.2 0.2 2</size></box></geometry>
+                    <material><ambient>0.7 0.7 0.7 1</ambient></material>
+                </visual>
+            </link>
+            <link name="wall_east">
+                <pose>5 0 1 0 0 0</pose>
+                <collision name="collision_east">
+                    <geometry><box><size>0.2 10 2</size></box></geometry>
+                </collision>
+                <visual name="visual_east">
+                    <geometry><box><size>0.2 10 2</size></box></geometry>
+                    <material><ambient>0.7 0.7 0.7 1</ambient></material>
+                </visual>
+            </link>
+            <link name="wall_west">
+                <pose>-5 0 1 0 0 0</pose>
+                <collision name="collision_west">
+                    <geometry><box><size>0.2 10 2</size></box></geometry>
+                </collision>
+                <visual name="visual_west">
+                    <geometry><box><size>0.2 10 2</size></box></geometry>
+                    <material><ambient>0.7 0.7 0.7 1</ambient></material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="obstacle_box">
+            <static>true</static>
+            <pose>-2 -2 0.5 0 0 0.785</pose> <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>1 1 1</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>1 1 1</size></box></geometry>
+                    <material>
+                        <ambient>0.8 0.1 0.1 1</ambient>
+                        <diffuse>0.8 0.1 0.1 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="obstacle_cylinder">
+            <static>true</static>
+            <pose>2.5 1.5 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><cylinder><radius>0.6</radius><length>1</length></cylinder></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><cylinder><radius>0.6</radius><length>1</length></cylinder></geometry>
+                    <material>
+                        <ambient>0.1 0.1 0.8 1</ambient>
+                        <diffuse>0.1 0.1 0.8 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
     </world>
-</sdf> 
+</sdf>
