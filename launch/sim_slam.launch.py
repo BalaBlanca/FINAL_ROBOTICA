@@ -84,16 +84,13 @@ def generate_launch_description():
         output='screen'
     )
 
-    # 7. Traductor de Velocidades (Twist Stamper)
-    twist_stamper_node = Node(
-        package='twist_stamper',
-        executable='twist_stamper',
-        name='twist_stamper',
-        parameters=[{'use_sim_time': True}], # ¡Sincronizado con Gazebo!
-        remappings=[
-            ('cmd_vel_in', '/cmd_vel'),
-            ('cmd_vel_out', '/diff_drive_controller/cmd_vel')
-        ],
+    # 7. Puente Directo de Nav2 a Gazebo (Bypass absoluto)
+    nav_vel_relay = Node(
+        package='topic_tools',
+        executable='relay',
+        name='nav_vel_relay',
+        arguments=['/cmd_vel_nav', '/diff_drive_controller/cmd_vel'],
+        parameters=[{'use_sim_time': True}],
         output='screen'
     )
 
@@ -121,7 +118,8 @@ def generate_launch_description():
         TimerAction(period=5.0,  actions=[sensor_bridge]),
         TimerAction(period=7.0,  actions=[load_jsb]),
         TimerAction(period=9.0,  actions=[load_diff]),
-        TimerAction(period=11.0, actions=[twist_stamper_node]), # Arranca el traductor en automático
+        TimerAction(period=11.0, actions=[nav_vel_relay]),
+         # Arranca el traductor en automático
         #TimerAction(period=12.0, actions=[ekf]),     # SLAM al final, sin EKF
         #TimerAction(period=14.0, actions=[slam]),     # Lo ejecutamos MANUALMENTE
     ])
